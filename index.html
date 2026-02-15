@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYS CYCLING COMPANY</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-oswald { font-family: 'Oswald', sans-serif; }
+        
+        .page-section {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Hide scrollbar for horizontal scrolling areas but allow functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-black min-h-screen flex flex-col overflow-x-hidden">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4 md:py-6">
+        <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+            <div onclick="navigateTo('home')" class="cursor-pointer flex flex-col items-start group">
+                <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tighter uppercase leading-none">
+                    DAYS
+                </h1>
+                <span class="text-[0.6rem] md:text-xs text-gray-400 tracking-[0.2em] uppercase group-hover:text-white transition-colors">
+                    Cycling Company
+                </span>
+            </div>
+
+            <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                <button onclick="navigateTo('home')" class="nav-link text-sm font-bold uppercase tracking-widest hover:text-red-500 transition-colors text-white border-b-2 border-red-600" data-target="home">Home</button>
+                <button onclick="navigateTo('workshop')" class="nav-link text-sm font-bold uppercase tracking-widest hover:text-red-500 transition-colors text-gray-300" data-target="workshop">Workshop</button>
+                <button onclick="navigateTo('setup')" class="nav-link text-sm font-bold uppercase tracking-widest hover:text-red-500 transition-colors text-gray-300" data-target="setup">Bike Setup</button>
+                <button onclick="navigateTo('community')" class="nav-link text-sm font-bold uppercase tracking-widest hover:text-red-500 transition-colors text-gray-300" data-target="community">Community</button>
+                <button onclick="navigateTo('about')" class="nav-link text-sm font-bold uppercase tracking-widest hover:text-red-500 transition-colors text-gray-300" data-target="about">About</button>
+                <button onclick="navigateTo('contact')" class="nav-link text-sm font-bold uppercase tracking-widest hover:text-red-500 transition-colors text-gray-300" data-target="contact">Contact</button>
+                
+                <a href="https://g.page/r/CRLFxVtJGmBWEAE/review" target="_blank" class="bg-white text-black px-5 py-2 text-xs font-bold uppercase tracking-widest hover:bg-gray-200 transition-colors">
+                    Review Us
+                </a>
+            </div>
+
+            <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-md border-t border-gray-800 flex flex-col p-6 space-y-4 shadow-2xl">
+            <button onclick="navigateTo('home')" class="text-left text-lg font-oswald uppercase tracking-wide text-white border-b border-gray-800 pb-2">Home</button>
+            <button onclick="navigateTo('workshop')" class="text-left text-lg font-oswald uppercase tracking-wide text-white border-b border-gray-800 pb-2">Workshop</button>
+            <button onclick="navigateTo('setup')" class="text-left text-lg font-oswald uppercase tracking-wide text-white border-b border-gray-800 pb-2">Bike Setup</button>
+            <button onclick="navigateTo('community')" class="text-left text-lg font-oswald uppercase tracking-wide text-white border-b border-gray-800 pb-2">Community</button>
+            <button onclick="navigateTo('about')" class="text-left text-lg font-oswald uppercase tracking-wide text-white border-b border-gray-800 pb-2">About</button>
+            <button onclick="navigateTo('contact')" class="text-left text-lg font-oswald uppercase tracking-wide text-white border-b border-gray-800 pb-2">Contact</button>
+            <a href="https://g.page/r/CRLFxVtJGmBWEAE/review" target="_blank" class="text-left text-lg font-oswald uppercase tracking-wide text-yellow-500">Leave a Review</a>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page-section">
+            <header class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="photo1.jpg" onerror="this.src='https://images.unsplash.com/photo-1541625602330-2277a4c46182?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'" alt="Days Cycling" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30"></div>
+                </div>
+                <div class="relative z-10 container mx-auto px-4 md:px-6 text-center text-white mt-16">
+                    <div class="inline-block border border-white/30 bg-black/30 backdrop-blur-sm px-3 py-1 mb-4 md:mb-6 rounded-full">
+                        <span class="text-[0.6rem] md:text-xs font-bold tracking-[0.2em] uppercase text-red-400">Founded 2025</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold uppercase leading-tight tracking-tight mb-4 md:mb-6">
+                        Built by Cyclists.<br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-500">Trusted by All.</span>
+                    </h1>
+                    <p class="text-base md:text-xl text-gray-300 max-w-2xl mx-auto mb-8 font-light leading-relaxed">
+                        Professional workshop. Premium brands. Community rides. 
+                        Experience the difference.
+                    </p>
+                    
+                    <!-- SIDE BY SIDE BUTTONS ON MOBILE -->
+                    <div class="flex flex-row gap-3 md:gap-4 justify-center items-center w-full max-w-md mx-auto">
+                        <button onclick="navigateTo('workshop')" class="flex-1 bg-white text-black py-3 md:py-4 font-bold text-sm md:text-lg uppercase tracking-wider hover:bg-gray-200 transition-all rounded-sm">
+                            Services
+                        </button>
+                        <button onclick="navigateTo('contact')" class="flex-1 border-2 border-white text-white py-3 md:py-4 font-bold text-sm md:text-lg uppercase tracking-wider hover:bg-white hover:text-black transition-all rounded-sm">
+                            Contact
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="py-12 md:py-24 bg-white">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16">
+                        <div class="md:w-1/2">
+                            <h2 class="text-xs md:text-sm font-bold text-red-600 tracking-[0.2em] uppercase mb-2 md:mb-4">Who We Are</h2>
+                            <h3 class="text-3xl md:text-5xl font-bold text-black mb-4 md:mb-6 leading-tight">NOT JUST ANOTHER <br /> BIKE SHOP.</h3>
+                            <div class="w-16 h-1 bg-black mb-6 md:mb-8"></div>
+                            <p class="text-gray-600 text-base md:text-lg mb-4 md:mb-6 leading-relaxed">Days Cycling Company is built on a foundation of over 25 years of personal experience by Dusty Day, backed by a family legacy spanning nearly a century.</p>
+                            <a href="https://g.page/r/CRLFxVtJGmBWEAE/review" target="_blank" class="flex items-center gap-2 text-black font-bold uppercase tracking-wide hover:text-red-600 transition-colors text-sm md:text-base">
+                                <span>Read our reviews</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 md:w-5 md:h-5"></i>
+                            </a>
+                        </div>
+                        <div class="md:w-1/2 w-full">
+                            <img src="photo2.jpg" onerror="this.src='https://images.unsplash.com/photo-1505253549113-1463e2717088?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'" alt="Workshop Mechanic" class="w-full h-[250px] md:h-[500px] object-cover rounded-sm shadow-xl grayscale hover:grayscale-0 transition-all duration-700">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SERVICES GRID - SIDE BY SIDE ON MOBILE -->
+            <section class="py-12 md:py-24 bg-black text-white">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="text-center mb-8 md:mb-16">
+                        <h2 class="text-3xl md:text-5xl font-bold uppercase mb-2 md:mb-4">Our Services</h2>
+                        <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto">Everything you need to keep rolling.</p>
+                    </div>
+
+                    <!-- Changed from grid-cols-1 to grid-cols-2 for mobile -->
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8">
+                        
+                        <!-- Card 1 -->
+                        <div onclick="navigateTo('workshop')" class="cursor-pointer group relative bg-neutral-900 border border-neutral-800 p-4 md:p-8 flex flex-col items-start transition-all duration-300 hover:border-neutral-600 rounded-lg">
+                            <div class="bg-white text-black p-2 md:p-3 rounded-full mb-3 md:mb-6"><i data-lucide="wrench" class="w-5 h-5 md:w-8 md:h-8"></i></div>
+                            <h3 class="text-sm md:text-2xl font-bold uppercase mb-2 md:mb-3">Workshop</h3>
+                            <p class="text-gray-400 text-xs md:text-base mb-4 leading-relaxed flex-grow line-clamp-3 md:line-clamp-none">Professional servicing for all bicycle types. Expert mechanics ensuring your ride is safe.</p>
+                            <span class="flex items-center text-[0.6rem] md:text-sm font-bold uppercase tracking-widest text-red-500 group-hover:text-white transition-colors">Details <i data-lucide="chevron-right" class="ml-1 w-3 h-3 md:w-4 md:h-4"></i></span>
+                        </div>
+                        
+                        <!-- Card 2 -->
+                        <div onclick="navigateTo('sales')" class="cursor-pointer group relative bg-neutral-900 border border-neutral-800 p-4 md:p-8 flex flex-col items-start transition-all duration-300 hover:border-neutral-600 rounded-lg">
+                            <div class="bg-white text-black p-2 md:p-3 rounded-full mb-3 md:mb-6"><i data-lucide="bike" class="w-5 h-5 md:w-8 md:h-8"></i></div>
+                            <h3 class="text-sm md:text-2xl font-bold uppercase mb-2 md:mb-3">Sales</h3>
+                            <p class="text-gray-400 text-xs md:text-base mb-4 leading-relaxed flex-grow line-clamp-3 md:line-clamp-none">Premium brands including Trek. We match you to the perfect machine.</p>
+                            <span class="flex items-center text-[0.6rem] md:text-sm font-bold uppercase tracking-widest text-red-500 group-hover:text-white transition-colors">Details <i data-lucide="chevron-right" class="ml-1 w-3 h-3 md:w-4 md:h-4"></i></span>
+                        </div>
+
+                        <!-- Card 3 (Spans 2 cols on mobile to center bottom, or just sits in grid) -->
+                        <div onclick="navigateTo('community')" class="cursor-pointer col-span-2 lg:col-span-1 group relative bg-neutral-900 border border-neutral-800 p-4 md:p-8 flex flex-col items-start transition-all duration-300 hover:border-neutral-600 rounded-lg">
+                            <div class="bg-white text-black p-2 md:p-3 rounded-full mb-3 md:mb-6"><i data-lucide="users" class="w-5 h-5 md:w-8 md:h-8"></i></div>
+                            <h3 class="text-sm md:text-2xl font-bold uppercase mb-2 md:mb-3">Group Rides</h3>
+                            <p class="text-gray-400 text-xs md:text-base mb-4 leading-relaxed flex-grow">Join the community. Weekly rides for various skill levels tailored to Mossel Bay routes.</p>
+                            <span class="flex items-center text-[0.6rem] md:text-sm font-bold uppercase tracking-widest text-red-500 group-hover:text-white transition-colors">Details <i data-lucide="chevron-right" class="ml-1 w-3 h-3 md:w-4 md:h-4"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REVIEWS - HORIZONTAL SCROLL ON MOBILE (Not Stacked) -->
+            <section class="py-12 md:py-24 bg-neutral-100 text-black overflow-hidden">
+                <div class="container mx-auto px-4 md:px-6 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold uppercase mb-8 md:mb-16">Community Reviews</h2>
+                    
+                    <!-- Scroll Container -->
+                    <div class="flex md:grid md:grid-cols-3 gap-4 md:gap-8 overflow-x-auto snap-x snap-mandatory pb-6 px-2 md:pb-0 no-scrollbar">
+                        
+                        <!-- Review 1 -->
+                        <div class="min-w-[85vw] md:min-w-0 snap-center bg-white p-6 md:p-8 shadow-lg border-t-4 border-black text-left flex flex-col rounded-sm">
+                            <div class="flex text-yellow-500 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-gray-600 text-sm md:text-base mb-6 italic flex-grow">"Awesome bike shop with super friendly staff who really know their stuff. Helpful and quick repairs."</p>
+                            <h4 class="font-bold uppercase tracking-wider text-xs md:text-sm border-l-4 border-red-600 pl-3">Wilco Esterhuysen</h4>
+                        </div>
+                        
+                        <!-- Review 2 -->
+                        <div class="min-w-[85vw] md:min-w-0 snap-center bg-white p-6 md:p-8 shadow-lg border-t-4 border-red-600 text-left flex flex-col rounded-sm">
+                            <div class="flex text-yellow-500 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-gray-600 text-sm md:text-base mb-6 italic flex-grow">"A serious shop for any bike to be well serviced. Everything you need in one shop."</p>
+                            <h4 class="font-bold uppercase tracking-wider text-xs md:text-sm border-l-4 border-black pl-3">Dusty Day</h4>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="min-w-[85vw] md:min-w-0 snap-center bg-white p-6 md:p-8 shadow-lg border-t-4 border-black text-left flex flex-col rounded-sm">
+                            <div class="flex text-yellow-500 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-gray-600 text-sm md:text-base mb-6 italic flex-grow">"Excellent knowledge, cycling experience and service."</p>
+                            <h4 class="font-bold uppercase tracking-wider text-xs md:text-sm border-l-4 border-red-600 pl-3">G P</h4>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center mt-8">
+                        <a href="https://g.page/r/CRLFxVtJGmBWEAE/review" target="_blank" class="group flex items-center gap-3 bg-black text-white px-8 py-4 font-bold uppercase tracking-[0.15em] hover:bg-red-600 transition-all duration-300 shadow-xl text-sm md:text-base">
+                            <i data-lucide="pen-square" class="w-5 h-5"></i>
+                            <span>Review Us on Google</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PARTNERS -->
+            <section class="py-12 bg-white border-y border-neutral-200">
+                <div class="container mx-auto px-4 md:px-6 text-center">
+                    <h3 class="text-xs font-bold text-gray-400 tracking-[0.2em] uppercase mb-8">Premium Partners</h3>
+                    <div class="flex flex-wrap justify-center items-center gap-x-8 gap-y-6 md:gap-20 opacity-70">
+                        <span class="text-2xl md:text-4xl font-bold text-black/80">TREK</span>
+                        <span class="text-2xl md:text-4xl font-bold text-black/80">THULE</span>
+                        <span class="text-2xl md:text-4xl font-bold text-black/80">WAHOO</span>
+                        <span class="text-2xl md:text-4xl font-bold text-black/80">OAKLEY</span>
+                        <span class="text-2xl md:text-4xl font-bold text-black/80">GARMIN</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STATS - HORIZONTAL STRIP ON MOBILE -->
+            <div class="bg-neutral-900 border-b border-neutral-800 py-8 md:py-12">
+                <div class="container mx-auto px-2 md:px-6">
+                    <div class="grid grid-cols-4 md:grid-cols-4 gap-2 md:gap-8 text-center divide-x divide-neutral-800">
+                        <div class="p-1 md:p-4"><h3 class="text-2xl md:text-4xl font-bold text-white mb-1">25+</h3><p class="text-gray-500 text-[0.5rem] md:text-sm uppercase tracking-widest">Years</p></div>
+                        <div class="p-1 md:p-4"><h3 class="text-2xl md:text-4xl font-bold text-white mb-1">100+</h3><p class="text-gray-500 text-[0.5rem] md:text-sm uppercase tracking-widest">Legacy</p></div>
+                        <div class="p-1 md:p-4"><h3 class="text-2xl md:text-4xl font-bold text-white mb-1">100%</h3><p class="text-gray-500 text-[0.5rem] md:text-sm uppercase tracking-widest">Passion</p></div>
+                        <div class="p-1 md:p-4"><h3 class="text-2xl md:text-4xl font-bold text-white mb-1">4.9</h3><p class="text-gray-500 text-[0.5rem] md:text-sm uppercase tracking-widest">Rating</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-red-600 text-white py-12 md:py-16 text-center">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-2xl md:text-4xl font-bold uppercase mb-4 md:mb-6">Visit Us Today</h2>
+                    <p class="text-lg mb-8 opacity-90 leading-tight">Corner of Watson Avenue & Bally Crescent<br>Voorbay</p>
+                    <button onclick="navigateTo('contact')" class="bg-white text-black px-8 py-3 font-bold uppercase tracking-widest hover:bg-black hover:text-white transition-colors text-sm md:text-base">Get Directions</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORKSHOP PAGE -->
+        <div id="page-workshop" class="page-section hidden pt-24 md:pt-32 pb-16 md:pb-24">
+            <div class="container mx-auto px-4 md:px-6">
+                <div class="flex flex-col lg:flex-row gap-8 md:gap-16">
+                    <div class="lg:w-1/2">
+                        <h1 class="text-4xl md:text-7xl font-bold uppercase mb-4 md:mb-8">The Workshop</h1>
+                        <p class="text-lg md:text-xl text-gray-600 mb-6 font-light">Precision engineering for your bicycle. Our workshop is the heart of Days Cycling Company.</p>
+                        <p class="text-gray-600 mb-8 leading-relaxed text-sm md:text-base">We handle everything from minor tune-ups to full race-prep overhauls. With decades of mechanical experience, we treat every bike as if it were our own.</p>
+                        
+                        <div class="bg-neutral-100 p-6 md:p-8 mb-8 border-l-4 border-red-600 rounded-lg">
+                            <h3 class="font-bold text-lg md:text-xl mb-4 uppercase">Services Include:</h3>
+                            <!-- 2 Columns on Mobile for List -->
+                            <ul class="grid grid-cols-2 gap-x-2 gap-y-3 md:gap-3">
+                                <li class="flex items-center text-gray-700 text-xs md:text-base"><i data-lucide="check-circle-2" class="w-3 h-3 md:w-4 md:h-4 text-red-600 mr-2 flex-shrink-0"></i> General Service</li>
+                                <li class="flex items-center text-gray-700 text-xs md:text-base"><i data-lucide="check-circle-2" class="w-3 h-3 md:w-4 md:h-4 text-red-600 mr-2 flex-shrink-0"></i> Brake Bleeds</li>
+                                <li class="flex items-center text-gray-700 text-xs md:text-base"><i data-lucide="check-circle-2" class="w-3 h-3 md:w-4 md:h-4 text-red-600 mr-2 flex-shrink-0"></i> Suspension</li>
+                                <li class="flex items-center text-gray-700 text-xs md:text-base"><i data-lucide="check-circle-2" class="w-3 h-3 md:w-4 md:h-4 text-red-600 mr-2 flex-shrink-0"></i> Electronic Shift</li>
+                                <li class="flex items-center text-gray-700 text-xs md:text-base"><i data-lucide="check-circle-2" class="w-3 h-3 md:w-4 md:h-4 text-red-600 mr-2 flex-shrink-0"></i> Wheel Build</li>
+                                <li class="flex items-center text-gray-700 text-xs md:text-base"><i data-lucide="check-circle-2" class="w-3 h-3 md:w-4 md:h-4 text-red-600 mr-2 flex-shrink-0"></i> Bearings</li>
+                            </ul>
+                        </div>
+                        <button onclick="navigateTo('contact')" class="w-full md:w-auto bg-black text-white px-8 py-4 font-bold uppercase tracking-widest hover:bg-red-600 transition-colors">Book a Service</button>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <img src="photo3.jpg" onerror="this.src='https://images.unsplash.com/photo-1618174526567-961da433f81e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'" alt="Workshop" class="w-full h-[250px] md:h-[600px] object-cover shadow-2xl grayscale rounded-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETUP PAGE -->
+        <div id="page-setup" class="page-section hidden pt-24 md:pt-32 pb-16 md:pb-24">
+            <div class="container mx-auto px-4 md:px-6">
+                <div class="flex flex-col-reverse md:flex-row-reverse gap-8 md:gap-16">
+                    <div class="md:w-1/2">
+                        <h2 class="text-xs md:text-sm font-bold text-red-600 tracking-[0.2em] uppercase mb-2">Ergonomics</h2>
+                        <h1 class="text-4xl md:text-7xl font-bold uppercase mb-6 md:mb-8">Bike Setup</h1>
+                        <p class="text-lg md:text-xl text-gray-600 mb-6 font-light">Harmony between man and machine.</p>
+                        
+                        <div class="bg-neutral-50 p-6 md:p-8 mb-8 border-l-4 border-black rounded-lg">
+                            <ul class="space-y-4">
+                                <li class="flex items-start text-gray-700">
+                                    <i data-lucide="crosshair" class="w-5 h-5 text-red-600 mr-3 mt-1 flex-shrink-0"></i> 
+                                    <span class="text-sm md:text-base"><strong>Saddle Position:</strong> Height and fore/aft adjustment for power.</span>
+                                </li>
+                                <li class="flex items-start text-gray-700">
+                                    <i data-lucide="move-horizontal" class="w-5 h-5 text-red-600 mr-3 mt-1 flex-shrink-0"></i> 
+                                    <span class="text-sm md:text-base"><strong>Reach & Drop:</strong> Stem length and handlebar rotation.</span>
+                                </li>
+                                <li class="flex items-start text-gray-700">
+                                    <i data-lucide="footprints" class="w-5 h-5 text-red-600 mr-3 mt-1 flex-shrink-0"></i> 
+                                    <span class="text-sm md:text-base"><strong>Cleat Alignment:</strong> Knee tracking and pedal efficiency.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="navigateTo('contact')" class="w-full md:w-auto bg-red-600 text-white px-8 py-4 font-bold uppercase tracking-widest hover:bg-black transition-colors">Book Your Fit</button>
+                    </div>
+                    
+                    <div class="md:w-1/2 relative group">
+                        <img src="photo_setup.jpg" onerror="this.src='https://images.unsplash.com/photo-1576435728678-35d0160e8c69?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'" alt="Person getting a professional bike setup" class="relative z-10 w-full h-[300px] md:h-[650px] object-cover shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 rounded-lg">
+                        <div class="absolute bottom-4 left-4 z-20">
+                            <div class="bg-black/90 text-white px-3 py-1 text-xs font-bold uppercase tracking-widest backdrop-blur-sm rounded-sm">
+                                Biomechanical Analysis
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMMUNITY PAGE -->
+        <div id="page-community" class="page-section hidden pt-24 md:pt-32 pb-16 md:pb-24 bg-neutral-50">
+            <div class="container mx-auto px-4 md:px-6">
+                <div class="text-center max-w-3xl mx-auto mb-10 md:mb-16">
+                    <h1 class="text-4xl md:text-7xl font-bold uppercase mb-4 md:mb-6">Ride With Us</h1>
+                    <p class="text-lg md:text-xl text-gray-600">Inclusive group rides and youth development.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6 md:gap-12 mb-16">
+                    <div class="bg-white p-6 md:p-8 shadow-lg border-t-4 border-black text-left rounded-lg">
+                        <div class="flex items-center mb-4 md:mb-6">
+                            <i data-lucide="users" class="w-8 h-8 md:w-10 md:h-10 mr-4"></i>
+                            <h2 class="text-2xl md:text-3xl font-bold uppercase">Group Rides</h2>
+                        </div>
+                        <div class="space-y-4 text-sm md:text-base">
+                            <div class="flex justify-between border-b border-gray-100 pb-2"><span class="font-bold">Saturday Coffee</span><span class="text-gray-500">06:00 AM</span></div>
+                            <div class="flex justify-between border-b border-gray-100 pb-2"><span class="font-bold">Thursday Intervals</span><span class="text-gray-500">17:15 PM</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 md:p-8 shadow-lg border-t-4 border-red-600 text-left rounded-lg">
+                        <div class="flex items-center mb-4 md:mb-6">
+                            <i data-lucide="graduation-cap" class="w-8 h-8 md:w-10 md:h-10 mr-4 text-red-600"></i>
+                            <h2 class="text-2xl md:text-3xl font-bold uppercase">Development</h2>
+                        </div>
+                        <p class="text-gray-600 mb-6 text-sm md:text-base">Supporting local school teams with technical assistance and coaching.</p>
+                        <img src="photo4.jpg" onerror="this.src='https://images.unsplash.com/photo-1569614489495-943c22467d34?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'" alt="Schools" class="w-full h-32 md:h-48 object-cover grayscale rounded-md">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SALES PAGE - SIDE BY SIDE ON MOBILE -->
+        <div id="page-sales" class="page-section hidden pt-24 md:pt-32 pb-16 md:pb-24 container mx-auto px-4 md:px-6">
+            <h1 class="text-4xl md:text-5xl font-bold uppercase mb-6 text-center md:text-left">Premium Cycles</h1>
+            <p class="text-lg text-gray-600 mb-8 md:mb-12 max-w-3xl text-center md:text-left">Authorized dealers for Trek and other leading brands.</p>
+            
+            <!-- Grid 2 cols on mobile -->
+            <div class="grid grid-cols-2 md:grid-cols-2 gap-3 md:gap-8">
+                <div class="bg-neutral-100 p-4 md:p-8 rounded-lg">
+                    <h2 class="text-lg md:text-3xl font-bold mb-2 md:mb-4 uppercase">Trek Bikes</h2>
+                    <p class="text-xs md:text-base text-gray-600 mb-4 md:mb-6 line-clamp-2 md:line-clamp-none">Road racers, mountain bikes and electric assists.</p>
+                    <img src="photo1.jpg" onerror="this.src='https://images.unsplash.com/photo-1485965120184-e224f723d874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'" alt="Trek" class="w-full h-32 md:h-64 object-cover grayscale rounded-md">
+                </div>
+                <div class="bg-neutral-100 p-4 md:p-8 rounded-lg">
+                    <h2 class="text-lg md:text-3xl font-bold mb-2 md:mb-4 uppercase">Gear</h2>
+                    <p class="text-xs md:text-base text-gray-600 mb-4 md:mb-6 line-clamp-2 md:line-clamp-none">Garmin, Wahoo, Oakley, and Thule racks.</p>
+                    <img src="photo2.jpg" onerror="this.src='https://images.unsplash.com/photo-1559348349-86f163cc260d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'" alt="Accessories" class="w-full h-32 md:h-64 object-cover grayscale rounded-md">
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="page-about" class="page-section hidden pt-24 md:pt-32 pb-16 md:pb-24">
+            <div class="container mx-auto px-4 md:px-6">
+                <h1 class="text-4xl md:text-5xl font-bold uppercase mb-8">About Us</h1>
+                <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+                    <div class="md:w-1/2 text-base md:text-lg text-gray-700 leading-relaxed space-y-4 md:space-y-6 text-left">
+                        <p>Days Cycling Company isn't just a business; it's a continuation of a lifestyle. Founded by Dusty Day, the shop represents a deep-seated passion for the sport.</p>
+                        <p>With over 25 years of direct industry experience and a family history that boasts nearly 100 years of combined cycling knowledge.</p>
+                        <p>We believe in building relationships, not just selling bikes.</p>
+                    </div>
+                    <div class="md:w-1/2 w-full">
+                        <img src="photo2.jpg" onerror="this.src='https://images.unsplash.com/photo-1528629297340-d1d466945dc5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'" alt="About" class="w-full h-64 md:h-auto object-cover rounded shadow-xl grayscale">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="page-contact" class="page-section hidden pt-24 md:pt-32 pb-16 md:pb-24 bg-black text-white">
+            <div class="container mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-8 md:gap-16 text-left">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold uppercase mb-8">Get in Touch</h1>
+                    <div class="space-y-6 md:space-y-8">
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold uppercase mb-2 text-red-500">Visit Us</h3>
+                            <p class="text-gray-300 text-sm md:text-base">Corner of Watson Avenue & Bally Crescent, Voorbay, Mossel Bay</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold uppercase mb-2 text-red-500">Contact</h3>
+                            <p class="text-gray-300 text-sm md:text-base">063 182 8382</p>
+                            <p class="text-gray-300 text-sm md:text-base">admin@dayscycling.co.za</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold uppercase mb-2 text-red-500">Hours</h3>
+                            <p class="text-sm md:text-base text-gray-300">Mon–Fri: 08:00 – 17:00</p>
+                            <p class="text-sm md:text-base text-gray-300">Saturday: 09:00 – 13:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-neutral-900 p-6 md:p-8 border border-neutral-800 rounded-lg">
+                    <form onsubmit="event.preventDefault(); alert('Message sent!');" class="space-y-4">
+                        <input type="text" placeholder="Name" class="w-full bg-black border border-neutral-700 p-3 md:p-4 text-white">
+                        <input type="email" placeholder="Email" class="w-full bg-black border border-neutral-700 p-3 md:p-4 text-white">
+                        <textarea placeholder="How can we help?" rows="4" class="w-full bg-black border border-neutral-700 p-3 md:p-4 text-white"></textarea>
+                        <button class="w-full bg-white text-black py-4 font-bold uppercase hover:bg-red-600 hover:text-white transition-colors rounded-sm">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-neutral-900 text-white pt-12 md:pt-16 pb-8 border-t border-neutral-800">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 uppercase">DAYS CYCLING COMPANY</h2>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="https://www.instagram.com/days_cyclingcompany" target="_blank" class="hover:text-red-500 transition-colors"><i data-lucide="instagram"></i></a>
+                <a href="https://www.facebook.com/share/1GLgWHkQmE/?mibextid=wwXIfr" target="_blank" class="hover:text-red-500 transition-colors"><i data-lucide="facebook"></i></a>
+            </div>
+            <p class="text-gray-500 text-xs md:text-sm">© 2026 Days Cycling Company. Mossel Bay.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('page-' + pageId);
+            if(target) {
+                target.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+            const menu = document.getElementById('mobile-menu');
+            if (!menu.classList.contains('hidden')) toggleMobileMenu();
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if(btn.getAttribute('data-target') === pageId) {
+                    btn.classList.add('text-white', 'border-b-2', 'border-red-600');
+                    btn.classList.remove('text-gray-300');
+                } else {
+                    btn.classList.remove('text-white', 'border-b-2', 'border-red-600');
+                    btn.classList.add('text-gray-300');
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            icon.setAttribute('data-lucide', menu.classList.contains('hidden') ? 'menu' : 'x');
+            lucide.createIcons();
+        }
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-black/95', 'py-3', 'shadow-lg');
+                navbar.classList.remove('bg-transparent', 'py-4', 'md:py-6');
+            } else {
+                navbar.classList.remove('bg-black/95', 'py-3', 'shadow-lg');
+                navbar.classList.add('bg-transparent', 'py-4', 'md:py-6');
+            }
+        });
+    </script>
+</body>
+</html>
